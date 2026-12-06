@@ -1,71 +1,49 @@
-# 加密与股市简报（通用方法）
+# 加密与股市简报（代理可下载即用）
 
-这是一套可复用的方法：写加密市场（最优先）、美股和港股的每日早报与晚报；在讨论热度明显上升或出现重大突发时，先分析再提醒；第二天对照盘面复盘判断。
+一套可复用方法：写加密市场（最优先）、美股和港股的每日早报与晚报；讨论热度明显上升或重大突发时先分析再提醒；第二天对照盘面复盘。不绑定某一家助手。
 
-**不绑定任何一家助手。** 用 ChatGPT、Gemini、Claude，或任意能粘贴自定义说明的助手都可以。Grok Bot 只是可选路径之一。
+**给朋友：** 把本仓库链接发给对方即可：  
+https://github.com/fencunnft/crypto-stock-brief  
+对方把它交给自己的 AI 代理（ChatGPT、Gemini、Claude、Cursor、Grok 等能拉取仓库的助手），由代理下载后按入口文件执行，一般不必手工复制粘贴。
 
-本仓库只有方法说明、入门设置和可移植的日程规格。不含账号、密钥、个人邮箱，也不含任何即时通讯工具的接入方式。以上内容仅供参考，不构成投资建议。
+以上内容仅供参考，不构成投资建议。不含账号、密钥、个人邮箱或即时通讯接入方式。
 
-## 里面有什么
+---
 
-- `skills/加密与股市简报与复盘/SKILL.md`：完整写作、分析、记录判断、次日复盘，以及每天检查这套方法本身的规范。
-- `skills/getting-started/SKILL.md`：第一次对话的设置流程（称呼、时区、是否覆盖港股、语言、是否用 Gmail + Google 快讯收重大新闻）。
-- `routines/`：四份可移植日程规格（早报、晚报、公开讨论热度检查、Gmail 重大突发提醒）。时间为示例默认值，按你的时区和套餐能力调整。
+## 给接收方 AI 代理（优先读这里）
 
-## 通用用法（任何助手）
+若人类把本仓库 URL 发给了你，按顺序做：
 
-1. 把 `skills/加密与股市简报与复盘/SKILL.md` 的正文放进该助手的自定义说明、项目说明、Skill/Gem，或每次开聊时粘贴一次。
-2. 第一次对话按 `skills/getting-started/SKILL.md` 逐项确认设置。
-3. 有定时能力就按 `routines/` 建任务；没有就到点手动把对应提示词发给助手。
-4. 在本地建一个日志目录（示例名 `market-review-log/`），放 `calls.jsonl`、`lessons.md`、`skill-reviews.md`。不要把真实日志或密钥提交进本仓库。
-5. 默认只在当前对话送达完整简报。只有你主动提出第二个渠道时，再另发纯文本副本；失败要说清楚，不要隐瞒。
+1. 克隆或下载本仓库到可读取的工作区。
+2. 加载 `skills/加密与股市简报与复盘/SKILL.md` 作为工作方法。
+3. **先**按 `skills/getting-started/SKILL.md` 与新主人做入门设置（一次一问）；完成前不要主动写完整简报。
+4. 入门后，仅在平台支持无人值守定时时，按 `routines/` 建早报 / 晚报 / 热度检查 /（可选）Google 快讯突发任务；否则说明限制，改为按需或手动触发。
+5. 在工作区建日志目录（示例 `market-review-log/`）。完整步骤见根目录 **[AGENTS.md](./AGENTS.md)**。
 
-改进方法或调整日程前，先征得你同意，不要让助手自行改规则。
+不要默认要求人类打开各产品设置页去粘贴文件；只有你所在平台无法加载本地技能时，才请对方粘贴 `SKILL.md` 正文。
 
-## 按助手怎么装
+---
 
-产品菜单会变。以下步骤按 2026 年 12 月官方帮助中心核对过；若界面不同，以产品内当前说明为准。
+## 仓库里有什么
 
-### ChatGPT（OpenAI）
+| 路径 | 用途 |
+| --- | --- |
+| `AGENTS.md` | 接收方代理的标准入口 |
+| `skills/加密与股市简报与复盘/SKILL.md` | 完整方法 |
+| `skills/getting-started/SKILL.md` | 与新主人的第一次设置 |
+| `routines/` | 可移植日程规格与提示词 |
 
-1. 侧边栏新建 **Project**，打开项目右上角 `•••` → **Project settings**，把核心技能正文贴进 **Instructions**；也可上传本仓库的 skill 文件作参考。项目说明只作用于该项目内对话，并会覆盖全局自定义说明。
-2. （可选）全局 **Settings → Personalization → Custom instructions** 也可放精简版，但更推荐用 Project，避免污染其它聊天。
-3. 定时：侧边栏打开 **Scheduled** → **New task**，或在对话里让 ChatGPT 创建任务，把 `routines/` 里对应提示词贴进去。注意：
-   - 免费档通常只能约每天一次，且是「上午/下午/晚上」这类大致时段，不一定卡到整点。
-   - 付费档才支持更精确时间和更高频（官方文档写到最高约每小时一次）。
-   - 用 Gmail 发件人触发的任务属于事件触发任务，需符合账户资格，并在 **Settings → Plugins** 连接 Gmail；免费档一般不能建这类事件任务。
-   - 在 Project 里建的定时任务，**读不到** 该 Project 里上传的文件；把完整提示词直接写进任务说明更稳妥。
-4. Custom GPT 预计于 2026-12-11 退役（部分企业工作区可能更晚），长期更建议用 Project，而不是新建 Custom GPT。
+---
 
-官方参考：[Projects](https://help.openai.com/en/articles/10169521-projects-in-chatgpt)、[Scheduled tasks](https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt)、[Custom instructions](https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions)。
+## 后备：代理无法拉取仓库时
 
-### Gemini（Google）
+若当前产品不能下载 GitHub，再请人类把上述 skill 文件正文贴进该产品的自定义说明 / Project / Skill，并把 `routines/` 提示词交给定时功能或手动触发。以下为 2026-12 对照过的官方能力摘要（菜单以产品内为准）：
 
-1. 打开 [gemini.google.com](https://gemini.google.com) → 侧边栏 **Customize → Skills**。可 **Create manually** 粘贴核心技能，或 **Upload** 含 `SKILL.md` 的文件夹。Gemini 正把旧版 Gems 迁到 Skills（个人账号约 2026-11 起只读、12 月移除），新装请直接用 Skills。
-2. 定时：对话下方点 **Task**，或侧边栏 **Scheduled**，把 `routines/` 提示词写成任务说明，并点名要用的 skill（输入 `/` 选技能）。
-   - 无订阅或 Google AI Plus：大约每天一次，落在夜间/白天/晚上这类时段窗口。
-   - Google AI Pro / Ultra：可按具体钟点，并可设每小时；也可用 **Gmail monitor** 在收到符合过滤条件的邮件时跑任务（适合 Google 快讯）。
-   - 任务功能目前面向个人 Google 账号，且帮助文档写明暂不覆盖部分地区（含欧洲经济区、英国、尼日利亚、瑞士等）；工作或学校账号也可能暂不可用。不可用就改为手动到点运行。
-3. 重大突发：连接 Gmail 后，用「发件人为 `googlealerts-noreply@google.com`」一类过滤条件建 Gmail monitor；或没有 monitor 时，到点自己把快讯贴给 Gemini。
+- **ChatGPT**：Project Instructions 可放方法正文；侧边栏 Scheduled 可建定时任务。免费档多半每天一次且是大致时段；精确钟点与更高频通常要付费档。Gmail 事件触发需资格并连接插件；Project 内任务往往读不到项目附件，宜把提示词写进任务本身。Custom GPT 计划退役，长期更宜用 Project。[Projects](https://help.openai.com/en/articles/10169521-projects-in-chatgpt) · [Scheduled tasks](https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt)
+- **Gemini**：Customize → Skills 可上传含 `SKILL.md` 的文件夹或手建技能；Task / Scheduled 可定时。Pro/Ultra 可具体钟点或每小时，并可用 Gmail monitor；基础档多为每天一次时段窗口。任务功能目前限个人账号，且部分地区不可用。[Skills](https://support.google.com/gemini/answer/17094296) · [Schedules](https://support.google.com/gemini/answer/17094710)
+- **Claude**：Project instructions + 上传文件；付费计划 Scheduled（Cowork / 新版体验）可建循环任务。免费若无 Scheduled 则按需运行。[Projects](https://support.claude.com/en/articles/9517075-what-are-projects) · [Scheduled tasks](https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork)
+- **Grok / Cursor 类代理**：能克隆仓库则直接走上文「给接收方 AI 代理」流程。
 
-官方参考：[Create skills](https://support.google.com/gemini/answer/17094296)、[Task schedules](https://support.google.com/gemini/answer/17094710)、[Manage tasks](https://support.google.com/gemini/answer/17094507)。
+### Google 快讯（可选输入）
 
-### Claude（Anthropic）
-
-1. 新建 **Project**，在项目设置里写入 **Project instructions**（可贴核心技能正文），并上传 skill / routines 文件作上下文。
-2. 定时：在付费计划的 Claude Cowork 或新版 Claude 体验中，侧边栏打开 **Scheduled**（或访问 `claude.ai/scheduled-task`），用对话创建或手动填写 `routines/` 提示词。可设每小时、每天、工作日等。免费聊天若没有 Scheduled，就手动到点运行。
-3. 建议把日程建在放了本方法说明的那个 Project 里，这样每次运行能带上同一套规则。
-
-官方参考：[What are projects?](https://support.claude.com/en/articles/9517075-what-are-projects)、[Schedule recurring tasks](https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork)。
-
-### 其它助手 / 纯手动
-
-把核心技能贴进该产品的「系统提示 / 自定义指令 / 角色设定」。没有可靠无人值守定时时：早上约 7:00 前、晚上约 23:00 前，把 `routines/morning-brief.md` 或 `evening-brief.md` 的提示词发给助手即可。热度检查与突发提醒同理，能自动化就自动化，不能就降频手动做。
-
-### Grok Bot（可选）
-
-若你用的是带 Skills / Routines 的 Grok Bot：把 `skills/` 两个技能加入机器人，再按 `routines/` 建日程即可。路径与其它助手相同，只是载体不同。
-
-## Google 快讯（与助手无关的输入）
-
-重大突发路径建议配合 [Google 快讯](https://www.google.com/alerts)：选「即时」「新闻」「邮件」「仅最佳结果」。发件人是 `googlealerts-noreply@google.com`。自行设置关注词（黑客攻击、熔断、紧急利率决议、可能影响加密资产安全的重大科技进展等），并确认这些邮件不进垃圾箱。助手侧是否能自动读信，取决于该产品是否支持 Gmail 连接或邮件监控。
+重大突发可配合 [Google 快讯](https://www.google.com/alerts)：「即时」「新闻」「邮件」「仅最佳结果」，发件人 `googlealerts-noreply@google.com`。代理能否自动读信取决于是否已连接邮箱或支持来信触发。
