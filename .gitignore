@@ -1,0 +1,9 @@
+# Local runtime and secrets — never commit these
+.env
+*.pem
+*.key
+state.json
+calls.jsonl
+market-review-log/
+x-trend-watch/
+.DS_Store
